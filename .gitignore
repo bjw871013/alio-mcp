@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+.venv/
+venv/
+env/
+ENV/
+
+.DS_Store
+.idea/
+.vscode/
+
+*.egg-info/
+dist/
+build/
+*.egg
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local test outputs
+*.pdf
+/tmp_*
+
+# 스트레스 테스트 실행 결과(대량 런타임 산출물 — 하네스 stress_test.py만 커밋)
+stress_results_*.jsonl
+stress_failures_*.json
+
+# 백업 파일 (NAS 로컬에만)
+*.bak
+*.bak.*
+
+# 항목 메뉴 캐시(런타임 생성)
+alio_items.json

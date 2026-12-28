@@ -1,0 +1,65 @@
+{
+  "manifest_version": "0.3",
+  "name": "alio-mcp",
+  "display_name": "알리오 항목별공시 (ALIO)",
+  "version": "1.4.1",
+  "description": "한국 공공기관 정보공개시스템 알리오(www.alio.go.kr)의 항목별공시 데이터를 LLM 도구로 노출합니다. 기관 검색·프로필·메뉴(계층)·기관목록·게시판/보고서 자료·부속첨부 목록·내부규정 조회, 보고서 본문(표) 조회·다중기관 비교·징계/청렴도 정형집계 및 PDF·첨부파일 다운로드 17종.",
+  "long_description": "알리오(ALIO)는 한국 약 355개 공공기관의 경영정보 공개시스템입니다. 이 확장은 자연어로 '대구 위탁집행형 준정부기관 찾아줘', '○○공단 기관장·홈페이지 알려줘', '네 기관 징계현황 비교해줘', '○○공단 청렴도 등급 보여줘' 같은 요청을 처리할 수 있도록, 알리오 항목별공시 API를 17개 도구로 제공합니다. 별도 API 키 없이 공개 데이터만 사용합니다.",
+  "author": {
+    "name": "giovinazo"
+  },
+  "homepage": "https://github.com/giovinazo/alio-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giovinazo/alio-mcp"
+  },
+  "license": "MIT",
+  "keywords": ["alio", "korea", "public-institution", "disclosure", "audit", "공공기관", "정보공개"],
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "ALIO_DOWNLOAD_DIR": "${user_config.download_directory}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_menus", "description": "항목별공시 메뉴 목록(92개) 조회" },
+    { "name": "list_organs", "description": "특정 메뉴(rootNo)에 공시하는 기관 목록(약 355개)" },
+    { "name": "list_board_items", "description": "게시판형·보고서형 자료 목록(1페이지)" },
+    { "name": "download_report", "description": "공시번호로 보고서 PDF 다운로드" },
+    { "name": "get_report_data", "description": "보고서 본문을 표·평문 텍스트로 반환 (PDF/HWP 우회)" },
+    { "name": "search_organs", "description": "기관명·지역·기관유형으로 기관 검색 (부분일치 AND)" },
+    { "name": "list_board_attachments", "description": "게시판형 자료의 첨부파일·외부링크 메타 추출" },
+    { "name": "download_board_attachment", "description": "게시판형 첨부파일 다운로드" },
+    { "name": "list_all_board_items", "description": "게시판형 자료 전체 페이지 자동 순회" },
+    { "name": "list_disclosure_attachments", "description": "보고서형 공시의 부속 첨부 목록(fileNo·fileName·submissionNo)" },
+    { "name": "download_disclosure_attachment", "description": "보고서형 부속 첨부(엑셀·한글 등) 다운로드" },
+    { "name": "list_rules", "description": "기관 내부규정 목록 + 최신 파일 메타 조회" },
+    { "name": "download_rule_file", "description": "내부규정 파일을 fileNo로 다운로드" },
+    { "name": "list_menus_tree", "description": "메뉴를 대분류>중분류 계층 트리로(파일유형 포함)" },
+    { "name": "get_organ_profile", "description": "기관 프로필(기관장·홈페이지·주소·예산·소개) 조회" },
+    { "name": "compare_organs", "description": "여러 기관의 같은 항목 본문을 병렬 비교" },
+    { "name": "get_structured_summary", "description": "징계종류별 건수·청렴도 연도별 등급 정형 집계" }
+  ],
+  "user_config": {
+    "download_directory": {
+      "type": "directory",
+      "title": "다운로드 폴더",
+      "description": "알리오 보고서·첨부파일을 저장할 폴더입니다. 미지정 시 홈 폴더의 Downloads/alio에 저장됩니다.",
+      "required": false,
+      "multiple": false,
+      "default": ["${HOME}/Downloads/alio"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
